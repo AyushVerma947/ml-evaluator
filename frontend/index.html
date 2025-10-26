@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Model Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <h1>ML Dashboard</h1>
+            </div>
+            <nav id="app-nav" class="hidden">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                </nav>
+        </header>
+
+        <main class="app-main">
+            <section id="upload-page" class="page">
+                <div class="upload-box">
+                    <h2>Analyze Model Performance</h2>
+                    <p>Upload a .CSV dataset to compare Naive Bayes with other classification algorithms.</p>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="file-input" class="file-input" accept=".csv">
+                        <label for="file-input" id="file-label">
+                            <span class="file-label-icon">📁</span>
+                            <span id="file-label-text">Click to select file</span>
+                        </label>
+                    </div>
+                    <button id="analyze-btn" disabled>Run Analysis</button>
+                </div>
+            </section>
+            
+            <div id="loader" class="loader-overlay hidden">
+                <div class="spinner"></div>
+                <p>Running models and generating insights...</p>
+            </div>
+
+            <div id="results-container">
+                </div>
+
+            <div id="error-message" class="hidden"></div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
