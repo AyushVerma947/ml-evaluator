@@ -8,6 +8,15 @@ import { fileURLToPath } from 'url';
 
 const app = express();
 const port = 5000;
+const fs = require('fs');
+const path = require('path');
+
+// Create uploads and results folders if not exist
+const uploadDir = path.join(__dirname, 'uploads');
+const resultsDir = path.join(__dirname, 'results');
+
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
+if (!fs.existsSync(resultsDir)) fs.mkdirSync(resultsDir);
 
 // --- Middleware ---
 app.use(cors());
